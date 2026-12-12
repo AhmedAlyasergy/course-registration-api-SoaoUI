@@ -1,0 +1,16 @@
+id,studentId,gpa,currentCreditHours,courseCode,expectedStatus,expectedResult,technique
+R01,231000001,-0.01,9,CS201,400,INVALID_GPA,BVA: just below GPA minimum (invalid EP)
+R02,231000002,0.00,9,CS201,201,APPROVED,BVA: GPA minimum - total 12 = probation limit
+R03,231000003,1.99,9,CS201,201,APPROVED,BVA: just below 2.00 - total 12 = limit
+R04,231000004,1.99,10,CS201,422,CREDIT_LIMIT_EXCEEDED,BVA: total 13 = probation limit + 1
+R05,231000005,2.00,15,CS201,201,APPROVED,BVA: GPA 2.00 - total 18 = normal limit
+R06,231000006,2.00,16,CS201,422,CREDIT_LIMIT_EXCEEDED,BVA: total 19 = normal limit + 1
+R07,231000007,2.99,15,CS201,201,APPROVED,BVA: just below 3.00 - total 18 = limit
+R08,231000008,2.99,16,CS201,422,CREDIT_LIMIT_EXCEEDED,BVA: total 19 = normal limit + 1
+R09,231000009,3.00,18,CS201,201,APPROVED,BVA: GPA 3.00 - total 21 = honour limit
+R10,231000010,3.00,19,CS201,422,CREDIT_LIMIT_EXCEEDED,BVA: total 22 = honour limit + 1
+R11,231000011,3.01,18,CS201,201,APPROVED,BVA: just above 3.00 - total 21 = limit
+R12,231000012,4.00,18,CS201,201,APPROVED,BVA: GPA maximum - total 21
+R13,231000013,4.01,18,CS201,400,INVALID_GPA,BVA: just above GPA maximum (invalid EP)
+R14,231000014,3.50,-1,CS201,400,INVALID_CREDIT_HOURS,EP: negative current hours (invalid)
+R15,231000015,3.50,22,CS201,400,INVALID_CREDIT_HOURS,EP: current hours above 21 (invalid)

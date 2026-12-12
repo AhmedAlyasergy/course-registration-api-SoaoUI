@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="3ccf1701-6882-4343-bd59-0e790ddc1d79" activeEnvironment="Default" name="Course Registration Tests" resourceRoot="" soapui-version="5.10.1" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:RestService" id="9a91b9a7-bc21-49a7-9765-5a7bd37ab032" wadlVersion="http://wadl.dev.java.net/2009/02" name="http://localhost:8080" type="rest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart=""/><con:endpoints><con:endpoint>http://localhost:8080</con:endpoint></con:endpoints><con:resource name="Registrations" path="/api/registrations" id="4da921ae-8d3d-4307-ba76-630864b0c878"><con:settings/><con:parameters/><con:method name="Registrations 1" id="68eee250-8b98-4c3a-abdc-7839d55d7a33" method="POST"><con:settings/><con:parameters/><con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation><con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>201</con:status><con:params/><con:element xmlns:reg="http://localhost/api/registrations">reg:Response</con:element></con:representation><con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>409 400</con:status><con:params/><con:element xmlns:reg="http://localhost/api/registrations">reg:Fault</con:element></con:representation><con:request name="Request 1" id="957a8027-c816-459f-aaad-ea538ee557be" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://localhost:8080</con:endpoint><con:request>{
+  "studentId": "231005915",
+  "studentName": "Ahmed Fawzy Alyasergy",
+  "gpa": 3.5,
+  "currentCreditHours": 15,
+  "courseCode": "CS101"
+}</con:request><con:originalUri>http://localhost/api/registrations</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:request></con:method></con:resource></con:interface><con:testSuite id="c289c207-9483-4f8f-b925-48e079f840a3" name="Registration Rules"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="3c5467d8-d417-416e-8e11-82640e309ea2" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="TC01 Valid registration" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="Reset" id="1810f6cd-defa-4e5e-8b9c-324baf8cf052"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="8fdfa09d-6e6a-4f1f-97b7-e030c67f2c2a" name="Reset" postQueryString="false" mediaType="application/xml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://localhost:8080/api/test/reset</con:endpoint><con:request/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:testStep type="restrequest" name="Registrations 1 - Request 1" id="b0abe289-5288-4eb3-9e17-f1c6ebd513a4"><con:settings/><con:config service="http://localhost:8080" resourcePath="/api/registrations" methodName="Registrations 1" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="Registrations 1 - Request 1" id="957a8027-c816-459f-aaad-ea538ee557be" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://localhost:8080</con:endpoint><con:request>{
+  "studentId": "231005915",
+  "studentName": "Ahmed Fawzy Alyasergy",
+  "gpa": 3.5,
+  "currentCreditHours": 15,
+  "courseCode": "CS101"
+}</con:request><con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="f4c718fe-6941-4125-aae5-1d0ef6723c2a" name="Valid HTTP Status Codes"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="064da60d-f989-4836-a208-83d4f8778460" name="JsonPath Match"><con:configuration><path>$.status</path><content>APPROVED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:restRequest></con:config></con:testStep><con:properties><con:property><con:name>rowIndex</con:name><con:value>0</con:value></con:property><con:property><con:name>id</con:name><con:value>R01</con:value></con:property><con:property><con:name>studentId</con:name><con:value>231000001</con:value></con:property><con:property><con:name>gpa</con:name><con:value>-0.01</con:value></con:property><con:property><con:name>currentCreditHours</con:name><con:value>9</con:value></con:property><con:property><con:name>courseCode</con:name><con:value>CS201</con:value></con:property><con:property><con:name>expectedStatus</con:name><con:value>400</con:value></con:property><con:property><con:name>expectedResult</con:name><con:value>INVALID_GPA</con:value></con:property><con:property><con:name>technique</con:name><con:value>BVA: just below GPA minimum (invalid EP)</con:value></con:property><con:property><con:name>rowCount</con:name><con:value>15</con:value></con:property></con:properties></con:testCase><con:testCase id="edfbee68-dbab-40d3-a7d7-55c4ed776036" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="TC02 GPA credit limit BVA" searchProperties="true" timeout="0" wsrmEnabled="false" wsrmVersion="1.0" wsrmAckTo="" amfAuthorisation="false" amfEndpoint="" amfLogin="" amfPassword=""><con:settings/><con:testStep type="groovy" name="Init" id="de64585f-2492-4e1e-bc40-b01d6ff8c1b6"><con:settings/><con:config><script>// Step "Init" (Groovy Script): start the loop at the first CSV row
+testRunner.testCase.setPropertyValue("rowIndex", "0")
+</script></con:config></con:testStep><con:testStep type="httprequest" name="Reset" id="2ea20c9a-8a5a-48ec-853e-8ebae28dd9f8"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="87260a28-d2b3-435c-b270-42de3d9cc48a" name="Reset" postQueryString="false" mediaType="application/xml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://localhost:8080/api/test/reset</con:endpoint><con:request/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:testStep type="groovy" name="Load row" id="6c97abbd-4f66-4439-84d6-7ef629b7dcb7"><con:settings/><con:config><script>// Step "Load row" (Groovy Script): copy one CSV row into TestCase properties
+def tc = testRunner.testCase
+def dir = new File(context.expand('${projectDir}'))
+def lines = new File(dir, "test-data/gpa-credit-limit.csv").readLines().findAll { it.trim() }
+def header = lines[0].split(",")*.trim()
+int i = (tc.getPropertyValue("rowIndex") ?: "0") as int
+def values = lines[i + 1].split(",")*.trim()
+
+header.eachWithIndex { name, k -> tc.setPropertyValue(name, values[k]) }
+tc.setPropertyValue("rowCount", String.valueOf(lines.size() - 1))
+
+log.info "Row ${i + 1}: " + header.collect { it + "=" + tc.getPropertyValue(it) }.join(", ")
+</script></con:config></con:testStep><con:testStep type="restrequest" name="Register row" id="97037479-e5b4-4f43-a23d-22a9a4c6a7f5"><con:settings/><con:config service="http://localhost:8080" methodName="Registrations 1" resourcePath="/api/registrations" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="Register row" id="d998e004-1853-459c-9aa9-0f0b1e4d6f28" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080</con:endpoint><con:request>{
+  "studentId": "${#TestCase#studentId}",
+  "studentName": "BVA Student",
+  "gpa": ${#TestCase#gpa},
+  "currentCreditHours": ${#TestCase#currentCreditHours},
+  "courseCode": "${#TestCase#courseCode}"
+}</con:request><con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="GroovyScriptAssertion" id="e16ab863-a614-4f65-a1cc-7841ab720d78" name="Script Assertion"><con:configuration><scriptText>// Script Assertion on step "Register row": compare the response with the CSV row
+import groovy.json.JsonSlurper
+
+def tc = messageExchange.modelItem.testStep.testCase
+def rowId          = tc.getPropertyValue("id")
+def expectedStatus = tc.getPropertyValue("expectedStatus") as int
+def expectedResult = tc.getPropertyValue("expectedResult")
+
+def actualStatus = messageExchange.response.statusCode
+def json = new JsonSlurper().parseText(messageExchange.responseContent)
+// Approved responses have "status":"APPROVED"; rejected ones have "error":"&lt;CODE>"
+def actualResult = (json.status instanceof String) ? json.status : json.error
+
+assert actualStatus == expectedStatus &amp;&amp; actualResult == expectedResult :
+    "${rowId} (${tc.getPropertyValue('technique')}): expected ${expectedStatus} ${expectedResult} " +
+    "but got ${actualStatus} ${actualResult}"
+</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:restRequest></con:config></con:testStep><con:testStep type="groovy" name="Next row" id="84686b43-6c35-4b06-9d57-17db36c35bf6"><con:settings/><con:config><script>// Step "Next row" (Groovy Script): loop back to "Load row" until every CSV row has run
+def tc = testRunner.testCase
+int i = (tc.getPropertyValue("rowIndex") ?: "0") as int
+int count = tc.getPropertyValue("rowCount") as int
+
+if (i + 1 &lt; count) {
+    tc.setPropertyValue("rowIndex", String.valueOf(i + 1))
+    testRunner.gotoStepByName("Load row")
+} else {
+    log.info "All ${count} rows done"
+}</script></con:config></con:testStep><con:properties><con:property><con:name>rowIndex</con:name><con:value>14</con:value></con:property><con:property><con:name>id</con:name><con:value>R15</con:value></con:property><con:property><con:name>studentId</con:name><con:value>231000015</con:value></con:property><con:property><con:name>gpa</con:name><con:value>3.50</con:value></con:property><con:property><con:name>currentCreditHours</con:name><con:value>22</con:value></con:property><con:property><con:name>courseCode</con:name><con:value>CS201</con:value></con:property><con:property><con:name>expectedStatus</con:name><con:value>400</con:value></con:property><con:property><con:name>expectedResult</con:name><con:value>INVALID_CREDIT_HOURS</con:value></con:property><con:property><con:name>technique</con:name><con:value>EP: current hours above 21 (invalid)</con:value></con:property><con:property><con:name>rowCount</con:name><con:value>15</con:value></con:property></con:properties></con:testCase><con:properties/></con:testSuite><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>

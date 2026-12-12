@@ -1,0 +1,7 @@
+{
+  "studentId": "${#TestCase#studentId}",
+  "studentName": "BVA Student",
+  "gpa": ${#TestCase#gpa},
+  "currentCreditHours": ${#TestCase#currentCreditHours},
+  "courseCode": "${#TestCase#courseCode}"
+}
